@@ -10,7 +10,8 @@ This project proposes a **big data solution** that will:
 - Store selected data for long-term analysis  
 
 By leveraging data-driven insights, the project aims to optimize traffic flow, improve safety, and enhance public transportation efficiency.
-
+# Project goals
+Our guiding principles are to deliver a functional MVP within the project deadline. Every  technology choice was made from a place experience and a firm deadline, so we decided to go with technologies that we are familiar with and with the capablities we have can create something functional and scalable.
 # System Design
 
 ## ⚙️ Architecture Overview
@@ -35,7 +36,10 @@ The Smart Traffic system integrates IoT devices, real-time messaging, backend se
 - **ASP.NET Core API**:
   - Acts as the central gateway for data access.
   - Provides REST endpoints for the frontend and external systems.
- 
+  - ### Why ASP.NET Core?
+   - Fast to produce a MVP (Minimum viable product)
+   - Easy intergration with Blazor frontend and mariadb
+   - Strong framework for building REST API's quick
 
 ---
 
@@ -44,8 +48,10 @@ The Smart Traffic system integrates IoT devices, real-time messaging, backend se
   - Provides a dashboard for city planners.
   - Displays real-time traffic flow, alerts, and analytics.
   - Allows interaction with both live and stored data.
-- ### Reason why we choose this
+- ### Why blazor server?
   - Fast to produce a MVP (Minimum viable product)
+  - Tight intergration with .NET backend
+
 
 
 
