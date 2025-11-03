@@ -27,7 +27,7 @@ The Smart Traffic system integrates IoT devices, real-time messaging, backend se
 
 ## 2. Messaging & Data Pipeline
 - **MQTT Broker**: Lightweight protocol for IoT devices to publish/subscribe traffic data.
-- **Apache Kafka**: Handles high-throughput, real-time data streaming and ensures reliable delivery.
+
 
 ---
 
@@ -35,7 +35,7 @@ The Smart Traffic system integrates IoT devices, real-time messaging, backend se
 - **ASP.NET Core API**:
   - Acts as the central gateway for data access.
   - Provides REST endpoints for the frontend and external systems.
-  - Consumes Kafka streams to process incoming traffic data.
+ 
 
 ---
 
@@ -44,6 +44,11 @@ The Smart Traffic system integrates IoT devices, real-time messaging, backend se
   - Provides a dashboard for city planners.
   - Displays real-time traffic flow, alerts, and analytics.
   - Allows interaction with both live and stored data.
+- ### Reason why we choose this
+  - Fast to produce a MVP (Minimum viable product)
+
+
+
 
 ---
 
@@ -56,7 +61,7 @@ The Smart Traffic system integrates IoT devices, real-time messaging, backend se
 
 ## 6. Deployment & Environment
 - **[Docker Containers](https://github.com/Shazil0204/Smart-trafik-styring/tree/main/docker)**:
-  - Each component (API, Blazor frontend, Kafka, MariaDB) runs in isolated containers.
+  - Each component (API, Blazor frontend, MariaDB) runs in isolated containers.
   - Ensures portability, scalability, and simplified deployment.
 
 
