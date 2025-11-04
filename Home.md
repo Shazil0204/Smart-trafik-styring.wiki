@@ -48,7 +48,10 @@ The Smart Traffic system integrates IoT devices, real-time messaging, backend se
   - Easy integration with Blazor frontend and MariaDB  
   - Strong framework for building REST APIs quickly  
 
----
+- #### User Flow & Authorization
+  - Implements JWT authentication with refresh tokens for secure and stateless sessions.
+  - Uses BCrypt for password hashing to ensure security.
+  - Uses SHA256 for JWT signing to maintain fast and reliable verification
 
 ## 4. [Frontend](https://github.com/Shazil0204/Smart-trafik-styring/tree/main/frontend/SmartTraficControlSystem)
 - **Blazor (Server)**:
