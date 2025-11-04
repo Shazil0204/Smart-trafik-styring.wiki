@@ -53,6 +53,12 @@ The Smart Traffic system integrates IoT devices, real-time messaging, backend se
   - Uses BCrypt for password hashing to ensure security.
   - Uses SHA256 for JWT signing to maintain fast and reliable verification
 
+- #### Traffic Event Flow
+  - SensorLog Service receives updates from the Arduino through MQTT whenever a traffic event occurs.
+  - The SensorLog entry is stored in the database and triggers the TrafficEvent Service.
+  - The TrafficEvent Service saves the corresponding traffic event in the database.
+  - The frontend fetches the latest updates by calling the TrafficEvent endpoint, ensuring real-time visibility of traffic changes.
+
 ## 4. [Frontend](https://github.com/Shazil0204/Smart-trafik-styring/tree/main/frontend/SmartTraficControlSystem)
 - **Blazor (Server)**:
   - Provides a dashboard for city planners.  
