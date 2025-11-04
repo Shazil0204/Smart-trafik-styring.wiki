@@ -92,11 +92,13 @@ The main characteristics of Big Data are described by the 5 V’s: Volume, Veloc
 ### Volume
 
 The data volume in this case can increase exponentially. With only one IoT device, the amount of data generated is minimal, but the total volume can grow quickly as more devices are added or if each device transmits data more frequently. In our current setup, increasing the frequency doesn’t make much sense, but we’ve still designed the system to handle large amounts of data efficiently when needed.
+
 ---
 
 ### Velocity
 
 Velocity refers to how quickly data can be transmitted and analyzed. In our case, thanks to the MQTT broker, data transfer feels almost instantaneous due to its fast and lightweight communication protocol.
+
 ---
 
 ### Variety
@@ -105,10 +107,17 @@ Variety refers to the different types and structures of data. For example:
 - Unstructured data includes plain text, emails, images, and videos.
 - Semi-structured data often comes in formats like JSON, XML, or HTML.
 - Structured data is highly organized, such as data stored in relational databases.
+
 ---
 
 ### Veracity
 
+Veracity refers to the quality and reliability of the data — essentially, how accurate, consistent, and clean the data is. In our case, since we built the IoT device ourselves, the data being transmitted and used is relatively clean and trustworthy.
+
 ---
 
 ### Value
+
+The value of data depends on how useful it is for the specific purpose. For example, if our goal is simply to detect whether a car is present or not, there’s no real value in storing the entire license plate number. Only the information relevant to our objective, that provides meaningful value.
+
+---
