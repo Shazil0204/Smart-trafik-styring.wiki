@@ -1,3 +1,5 @@
+
+
 # Introduction
 
 Urban areas face growing challenges with traffic congestion and delays in public transport. These issues reduce efficiency, increase pollution, and frustrate commuters.  
@@ -154,3 +156,49 @@ The term **pipeline** refers to a sequence of processes through which data flows
 - The dashboard then retrieves the data through the API for display and further analysis
 
 ---
+
+## 7. Packages and Libraries
+
+This section lists the main libraries and packages used across different parts of the system.
+
+  - Arduino
+  - (Add details later: e.g., sensor libraries, MQTT client, etc.)
+
+  - Backend (ASP.NET Core API)
+  - (Add details later: e.g., Entity Framework Core, MQTTnet, BCrypt, JWT, etc.)
+
+  - Frontend (Blazor Server)
+  - (Add details later: e.g., Blazor components, SignalR, Charting libraries, etc.)
+
+Each package was selected to accelerate MVP development and ensure compatibility between services
+
+---
+
+## 8. Transport Protocols
+### Arduino → Backend
+  - Communication happens via the MQTT protocol, which provides lightweight and reliable message delivery between IoT devices and the backend service
+
+### Backend ↔ Frontend
+  - Data is exchanged using HTTP requests with JSON as the payload format, ensuring simple and consistent data serialization between the API and Blazor frontend
+
+---
+
+## 9. GDPR Compliance
+Our system complies with GDPR principles by design
+  - The Arduino only sends non-personal data such as VEHICLE_GREEN and VEHICLE_RED states
+  - No personally identifiable information (PII) is collected, stored, or processed at any stage
+  - Users and roles in the system exist only for demonstrating authentication and access control, not for tracking individual identities
+
+Therefore, GDPR concerns are minimal in this project’s current scope
+
+---
+
+## 10. Data Streaming
+*Data streaming refers to the continuous and real-time flow of data from producers (IoT devices) to consumers (backend services and the dashboard). Instead of processing data in large batches, the system handles it as soon as it arrives, enabling immediate updates and faster reactions*
+
+in our setup 
+  - The Arduino continuously streams sensor data via MQTT, publishing messages whenever a traffic event (like VEHICLE_GREEN or VEHICLE_RED) occurs
+  - The Backend subscribes to the MQTT topic, processes the message instantly, and updates the database or triggers related events.
+  - The Frontend Dashboard retrieves the latest updates from the API, ensuring that city planners see real-time traffic conditions without noticeable delay
+
+This real-time data flow forms the foundation of our smart traffic system, allowing quick detection, analysis, and response to live traffic situations
