@@ -59,6 +59,19 @@ The Smart Traffic system integrates IoT devices, real-time messaging, backend se
   - The TrafficEvent Service saves the corresponding traffic event in the database.
   - The frontend fetches the latest updates by calling the TrafficEvent endpoint, ensuring real-time visibility of traffic changes.
 
+## API
+The API is the communication layer between the database and the frontend. It also serves as a point of data validation, ensuring that incoming data meets our defined requirements before being saved.
+For example, when creating a user, the API validates the password to ensure it **is at least 8 characters long, includes at least one uppercase letter, one number, and one special character**. This ensures that only valid and properly formatted data is stored in the system.
+
+### Reasoning for 
+- **TrafficEvent**
+  - Initially, we thought the sensor logs would be generated more frequently. Therefore, we created a TrafficEvent table to make it easier and clearer for the frontend to visualize the data.
+  - It also serves as a good way to separate analyzed data from raw sensor data.
+
+- **User**
+  - This table was included to demonstrate our understanding of GDPR principles — specifically, how to encrypt and securely remove a user without violating their rights.
+  - **JWT (JSON Web Tokens)** were implemented to show our understanding of user authentication and access control, ensuring that only the correct permissions are granted at different access levels. In this project, however, we only defined basic user roles.
+
 ## 4. [Frontend](https://github.com/Shazil0204/Smart-trafik-styring/tree/main/frontend/SmartTraficControlSystem)
 - **Blazor (Server)**:
   - Provides a dashboard for city planners.  
