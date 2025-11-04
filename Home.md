@@ -82,3 +82,33 @@ The Smart Traffic system integrates IoT devices, real-time messaging, backend se
 - **[Docker Containers](https://github.com/Shazil0204/Smart-trafik-styring/tree/main/docker)**:
   - Each component (API, Blazor frontend, MariaDB) runs in isolated containers.  
   - Ensures portability, scalability, and simplified deployment.  
+
+## 7. Theoretical section
+### Big Data characteristics
+The main characteristics of Big Data are described by the 5 V’s: Volume, Velocity, Variety, Veracity, and Value. Understanding these five dimensions helps us determine which data processing methods and techniques are most appropriate for our case.
+
+---
+
+### Volume
+
+The data volume in this case can increase exponentially. With only one IoT device, the amount of data generated is minimal, but the total volume can grow quickly as more devices are added or if each device transmits data more frequently. In our current setup, increasing the frequency doesn’t make much sense, but we’ve still designed the system to handle large amounts of data efficiently when needed.
+---
+
+### Velocity
+
+Velocity refers to how quickly data can be transmitted and analyzed. In our case, thanks to the MQTT broker, data transfer feels almost instantaneous due to its fast and lightweight communication protocol.
+---
+
+### Variety
+
+Variety refers to the different types and structures of data. For example:
+- Unstructured data includes plain text, emails, images, and videos.
+- Semi-structured data often comes in formats like JSON, XML, or HTML.
+- Structured data is highly organized, such as data stored in relational databases.
+---
+
+### Veracity
+
+---
+
+### Value
