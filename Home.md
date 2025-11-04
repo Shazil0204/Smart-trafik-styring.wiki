@@ -89,19 +89,19 @@ The main characteristics of Big Data are described by the 5 V’s: Volume, Veloc
 
 ---
 
-### Volume
+#### Volume
 
 The data volume in this case can increase exponentially. With only one IoT device, the amount of data generated is minimal, but the total volume can grow quickly as more devices are added or if each device transmits data more frequently. In our current setup, increasing the frequency doesn’t make much sense, but we’ve still designed the system to handle large amounts of data efficiently when needed.
 
 ---
 
-### Velocity
+#### Velocity
 
 Velocity refers to how quickly data can be transmitted and analyzed. In our case, thanks to the MQTT broker, data transfer feels almost instantaneous due to its fast and lightweight communication protocol.
 
 ---
 
-### Variety
+#### Variety
 
 Variety refers to the different types and structures of data. For example:
 - Unstructured data includes plain text, emails, images, and videos.
@@ -110,14 +110,34 @@ Variety refers to the different types and structures of data. For example:
 
 ---
 
-### Veracity
+#### Veracity
 
 Veracity refers to the quality and reliability of the data — essentially, how accurate, consistent, and clean the data is. In our case, since we built the IoT device ourselves, the data being transmitted and used is relatively clean and trustworthy.
 
 ---
 
-### Value
+#### Value
 
 The value of data depends on how useful it is for the specific purpose. For example, if our goal is simply to detect whether a car is present or not, there’s no real value in storing the entire license plate number. Only the information relevant to our objective, that provides meaningful value.
+
+---
+
+### Data structure
+
+In our project, we chose to use semi-structured data, specifically JSON.
+- **Because**:
+  - JSON is a semi-structured data format that is widely used and easy for both humans and machines to understand.
+  - JSON is the format used by MQTT to structure its data during transmission.
+  - Since JSON is a text-based format, it is easy to debug and map between objects.
+   
+---
+
+### Pipeline
+
+The term **pipeline** refers to a sequence of processes through which data flows. In our case, the pipeline works as follows:
+- Consume data from the IoT device
+- Analyze and map the consumed data
+- Store the analyzed and mapped data in the database
+- The dashboard then retrieves the data through the API for display and further analysis
 
 ---
