@@ -55,10 +55,10 @@ The Smart Traffic system integrates IoT devices, real-time messaging, backend se
   - The SensorLog entry is stored in the database.
   - The frontend fetches the latest updates through endpoint.
 
-## API
+## 4. API
 The API is the communication layer between the database and the frontend. It also serves as a point of data validation, ensuring that incoming data meets our defined requirements before being saved.
 
-## 4. [Frontend](https://github.com/Shazil0204/Smart-trafik-styring/tree/main/frontend/SmartTraficControlSystem)
+## 5. [Frontend](https://github.com/Shazil0204/Smart-trafik-styring/tree/main/frontend/SmartTraficControlSystem)
 - **Blazor (Server)**:
   - Provides a dashboard for city planners.    
   - Allows interaction with stored data.  
@@ -69,19 +69,19 @@ The API is the communication layer between the database and the frontend. It als
 
 ---
 
-## 5. Database Layer
+## 6. Database Layer
 - **MariaDB**:
   - Stores historical traffic data for long-term analysis.  
   - Supports queries for trend detection, reporting, and optimization.  
 
 ---
 
-## 6. Deployment & Environment
+## 7. Deployment & Environment
 - **[Docker Containers](https://github.com/Shazil0204/Smart-trafik-styring/tree/main/docker)**:
   - Each component (API, Blazor frontend, MariaDB) runs in isolated containers.  
   - Ensures portability, scalability, and simplified deployment.  
 
-## 7. Theoretical section
+## 8. Theoretical section
 ### Big Data characteristics
 The main characteristics of Big Data are described by the 5 V’s: Volume, Velocity, Variety, Veracity, and Value. Understanding these five dimensions helps us determine which data processing methods and techniques are most appropriate for our case.
 
@@ -140,7 +140,7 @@ The term **pipeline** refers to a sequence of processes through which data flows
 
 ---
 
-## 7. Packages and Libraries
+## 9. Packages and Libraries
 
 This section lists the main libraries and packages used across different parts of the system.
 
@@ -167,7 +167,7 @@ Each package was selected to accelerate MVP development and ensure compatibility
 
 ---
 
-## 8. Transport Protocols
+## 10. Transport Protocols
 ### Arduino → Backend
   - Communication happens via the MQTT protocol, which provides lightweight and reliable message delivery between IoT devices and the backend service
 
@@ -176,7 +176,7 @@ Each package was selected to accelerate MVP development and ensure compatibility
 
 ---
 
-## 9. GDPR Compliance
+## 11. GDPR Compliance
 Our system complies with GDPR principles by design
   - The Arduino only sends non-personal data such as VEHICLE_GREEN and VEHICLE_RED states
   - No personally identifiable information (PII) is collected, stored, or processed at any stage
@@ -185,7 +185,7 @@ Therefore, GDPR concerns are minimal in this project’s current scope
 
 ---
 
-## 10. Data Streaming
+## 12. Data Streaming
 *Data streaming refers to the continuous and flow of data from producers (IoT devices) to consumers (backend services and the dashboard).*
 
 in our setup 
