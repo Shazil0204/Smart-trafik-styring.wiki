@@ -160,6 +160,10 @@ This section lists the main libraries and packages used across different parts o
   - PubSubClient – Used to handle MQTT communication between the IoT device and the backend.
   - WiFiS3 – Manages wireless networking on the Arduino UNO R4 WiFi. (Pre-installed, no manual installation required.)
 
+### Backend and Frontent
+
+  - Both use the MQTTnet NuGet package to subscribe to our MQTT broker and handle data from our IoT device.
+
 ### Backend (ASP.NET Core API)
 
   - Microsoft.AspNetCore.Mvc.NewtonsoftJson (v8.0.0) – Enables JSON serialization and formatting.
