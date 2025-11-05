@@ -29,7 +29,7 @@ We divided our labour in a way to make the most out of it. Each gets to do somet
 
 **Marcus**: Frontend
 
-**Rune Rene Andersen & Shazil**: API
+**Rune & Shazil**: API
 
 ---
 # System Design
