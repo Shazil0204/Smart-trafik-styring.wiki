@@ -30,7 +30,7 @@ The Smart Traffic system integrates IoT devices, real-time messaging, backend se
 ---
 
 ## 1. Hardware Layer
-- **[Arduino](https://github.com/Shazil0204/Smart-trafik-styring/blob/main/arduino/arduino.cpp)**: Collects sensor data such as vehicle detection.  
+- **[Arduino](https://github.com/Shazil0204/Smart-trafik-styring/blob/main/arduino/)**: Collects sensor data such as vehicle detection.  
 - Publishes data via the **MQTT protocol** to the messaging system.
 
 ---
