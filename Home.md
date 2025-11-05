@@ -161,14 +161,26 @@ The term **pipeline** refers to a sequence of processes through which data flows
 
 This section lists the main libraries and packages used across different parts of the system.
 
-  - Arduino
-  - (Add details later: e.g., sensor libraries, MQTT client, etc.)
+### Arduino
 
-  - Backend (ASP.NET Core API)
-  - (Add details later: e.g., Entity Framework Core, MQTTnet, BCrypt, JWT, etc.)
+  - PubSubClient – Used to handle MQTT communication between the IoT device and the backend.
+  - WiFiS3 – Manages wireless networking on the Arduino UNO R4 WiFi. (Pre-installed, no manual installation required.)
 
-  - Frontend (Blazor Server)
-  - (Add details later: e.g., Blazor components, SignalR, Charting libraries, etc.)
+### Backend (ASP.NET Core API)
+
+  - BCrypt.Net-Next (v4.0.3) – Handles secure password hashing.
+  - Microsoft.AspNetCore.Authentication.JwtBearer (v8.0.0) – Implements JWT authentication.
+  - Microsoft.AspNetCore.Mvc.NewtonsoftJson (v8.0.0) – Enables JSON serialization and formatting.
+  - Microsoft.EntityFrameworkCore.Design (v8.0.0) – Provides tools for working with Entity Framework migrations and design-time services.
+  - Microsoft.Extensions.Configuration.Json (v8.0.0) – Supports configuration management using JSON files.
+  - MQTTnet (v3.0.5) – Provides MQTT protocol support for message publishing and subscription.
+  - Newtonsoft.Json (v13.0.3) – Handles JSON parsing and serialization.
+  - Pomelo.EntityFrameworkCore.MySql (v8.0.0) – Enables Entity Framework Core integration with MariaDB/MySQL.
+  - Swashbuckle.AspNetCore (v9.0.6) – Adds Swagger documentation for the API.
+
+### Frontend (Blazor Server)
+
+  - MudBlazor (v8.13.0) – Provides a modern and responsive UI component library for Blazor, used to build the dashboard interface.
 
 Each package was selected to accelerate MVP development and ensure compatibility between services
 
