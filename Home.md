@@ -101,7 +101,7 @@ The main characteristics of Big Data are described by the 5 V’s: Volume, Veloc
 
 #### Volume
 
-The data volume in this case can increase exponentially. With only one IoT device, the amount of data generated is minimal, but the total volume can grow quickly as more devices are added or if each device transmits data more frequently. In our current setup, increasing the frequency doesn’t make much sense, but we’ve still designed the system to handle large amounts of data efficiently when needed.
+The data volume in this case can increase exponentially. With only one IoT device, the amount of data generated is minimal, but the total volume can grow quickly as more devices are added or if each device transmits data more frequently. In our current setup, increasing the frequency doesn’t make much sense, but we’ve still designed the system to handle large amounts of data in real-time efficiently.
 
 ---
 
@@ -145,10 +145,10 @@ In our project, we chose to use semi-structured data, specifically JSON.
 ### Pipeline
 
 The term **pipeline** refers to a sequence of processes through which data flows. In our case, the pipeline works as follows:
-- Consume data from the IoT device
-- Analyze and map the consumed data
-- Store the analyzed and mapped data in the database
-- The dashboard retrieves the data through the API for display and further analysis
+- Consume data from the IoT device.
+- Analyze and map the consumed data.
+- Store the analyzed and mapped data in the database.
+- The dashboard retrieves data in real-time through a subscription, which notifies it when to call the API for display and further analysis.
 
 ---
 
@@ -163,7 +163,7 @@ This section lists the main libraries and packages used across different parts o
 
 ### Backend and Frontent
 
-  - Both use the MQTTnet NuGet package to subscribe to our MQTT broker and handle data from our IoT device.
+  - Both use the MQTTnet NuGet package to subscribe to our MQTT broker and handle data from our IoT device in real-time.
 
 ### Backend (ASP.NET Core API)
 
@@ -178,6 +178,7 @@ This section lists the main libraries and packages used across different parts o
 ### Frontend (Blazor Server)
 
   - MudBlazor (v8.13.0) – Provides a modern and responsive UI component library for Blazor, used to build the dashboard interface.
+  - MQTTnet (v3.0.5) – Provides MQTT protocol support for message publishing and subscription.
 
 Each package was selected to accelerate MVP development and ensure compatibility between services
 
@@ -185,17 +186,17 @@ Each package was selected to accelerate MVP development and ensure compatibility
 
 ## 9. Transport Protocols
 ### Arduino → Backend
-  - Communication happens via the MQTT protocol, which provides lightweight and reliable message delivery between IoT devices and the backend service
+  - Communication happens via the MQTT protocol, which provides lightweight and reliable message delivery in real-time between IoT devices and the backend service.
 
 ### Backend ↔ Frontend
-  - Data is exchanged using HTTP requests with JSON as the payload format, ensuring simple and consistent data serialization between the API and Blazor frontend
+  - Data is exchanged using HTTP requests with JSON as the payload format, ensuring simple and consistent data serialization between the API and Blazor frontend.
 
 ---
 
 ## 10. GDPR Compliance
 Our system complies with GDPR principles by design
-  - The Arduino only sends non-personal data such as VEHICLE_GREEN and VEHICLE_RED states
-  - No personally identifiable information (PII) is collected, stored, or processed at any stage
+  - The Arduino only sends non-personal data such as VEHICLE_GREEN and VEHICLE_RED states.
+  - No personally identifiable information (PII) is collected, stored, or processed at any stage.
 
 Therefore, GDPR concerns are minimal in this project’s current scope
 
@@ -207,6 +208,6 @@ Therefore, GDPR concerns are minimal in this project’s current scope
 in our setup 
   - The Arduino continuously streams sensor data via MQTT, publishing messages whenever a traffic event (like VEHICLE_GREEN or VEHICLE_RED) occurs
   - The Backend subscribes to the MQTT topic, processes the message instantly, and updates the database or triggers related events.
-  - The Frontend Dashboard retrieves the updates from the API, ensuring that city planners see traffic conditions.
+  - The Frontend Dashboard retrieves the updates from the API when an event occurs, ensuring that city planners see traffic conditions in real-time.
 
 This data flow forms the foundation of our smart traffic system, allowing quick detection, analysis, and response to traffic situations
