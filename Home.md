@@ -89,6 +89,7 @@ The API is the communication layer between the database and the frontend. It als
 
 ## 6. Deployment & Environment
 - **[Docker Containers](https://github.com/Shazil0204/Smart-trafik-styring/tree/main/docker)**:
+  - You can look at our Docker documentation **[here](https://github.com/Shazil0204/Smart-trafik-styring/tree/main/docker)**
   - Each component (API, Blazor frontend, MariaDB) runs in isolated containers.  
   - Ensures portability, scalability, and simplified deployment.  
 
