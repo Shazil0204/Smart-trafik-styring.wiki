@@ -21,6 +21,17 @@ Our guiding principle is to deliver a functional MVP within the project deadline
 
 ---
 
+# Dividing Labour
+
+We divided our labour in a way to make the most out of it. Each gets to do something and work is divided in a way so that each and everyone is working and work is not pushed on a single person
+
+**Magnus**: MQTT, Arduino, Backend Service
+
+**Marcus**: Frontend
+
+**Rune Rene & Shazil**: API
+
+---
 # System Design
 
 ## ⚙️ Architecture Overview
