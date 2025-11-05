@@ -93,6 +93,9 @@ The API is the communication layer between the database and the frontend. It als
   - Each component (API, Blazor frontend, MariaDB) runs in isolated containers.  
   - Ensures portability, scalability, and simplified deployment.  
 
+- **Arduino**:
+  - To setup the Arduino, read the documentation **[here](https://github.com/Shazil0204/Smart-trafik-styring/tree/main/arduino)**
+
 ## 7. Theoretical section
 ### Big Data characteristics
 The main characteristics of Big Data are described by the 5 V’s: Volume, Velocity, Variety, Veracity, and Value. Understanding these five dimensions helps us determine which data processing methods and techniques are most appropriate for our case.
