@@ -40,10 +40,10 @@ The Smart Traffic system integrates IoT devices, real-time messaging, backend se
 
 ---
 
-## 3. API
+## 3. [API](https://github.com/Shazil0204/Smart-trafik-styring/tree/main/api/Smart-trafic-controller-api)
 The API is the communication layer between the database and the frontend. It also serves as a point of data validation, ensuring that incoming data meets our defined requirements before being saved.
 
-### [Backend Services](https://github.com/Shazil0204/Smart-trafik-styring/tree/main/api/Smart-trafic-controller-api)
+### Backend Services
 - **ASP.NET Core API**:
   - Acts as the central gateway for data access.  
   - Provides REST endpoints for the frontend and external systems.  
