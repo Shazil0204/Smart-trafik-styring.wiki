@@ -50,35 +50,18 @@ The Smart Traffic system integrates IoT devices, real-time messaging, backend se
   - Easy integration with Blazor frontend and MariaDB  
   - Strong framework for building REST APIs quickly  
 
-- #### User Flow & Authorization
-  - Implements JWT authentication with refresh tokens for secure and stateless sessions.
-  - Uses BCrypt for password hashing to ensure security.
-  - Uses SHA256 for JWT signing to maintain fast and reliable verification
-
-- #### Traffic Event Flow
+- #### Sensor Log Flow
   - SensorLog Service receives updates from the Arduino through MQTT whenever a traffic event occurs.
-  - The SensorLog entry is stored in the database and triggers the TrafficEvent Service.
-  - The TrafficEvent Service saves the corresponding traffic event in the database.
-  - The frontend fetches the latest updates by calling the TrafficEvent endpoint, ensuring real-time visibility of traffic changes.
+  - The SensorLog entry is stored in the database.
+  - The frontend fetches the latest updates through endpoint.
 
 ## API
 The API is the communication layer between the database and the frontend. It also serves as a point of data validation, ensuring that incoming data meets our defined requirements before being saved.
-For example, when creating a user, the API validates the password to ensure it **is at least 8 characters long, includes at least one uppercase letter, one number, and one special character**. This ensures that only valid and properly formatted data is stored in the system.
-
-### Reasoning for 
-- **TrafficEvent**
-  - Initially, we thought the sensor logs would be generated more frequently. Therefore, we created a TrafficEvent table to make it easier and clearer for the frontend to visualize the data.
-  - It also serves as a good way to separate analyzed data from raw sensor data.
-
-- **User**
-  - This table was included to demonstrate our understanding of GDPR principles — specifically, how to encrypt and securely remove a user without violating their rights.
-  - **JWT (JSON Web Tokens)** were implemented to show our understanding of user authentication and access control, ensuring that only the correct permissions are granted at different access levels. In this project, however, we only defined basic user roles.
 
 ## 4. [Frontend](https://github.com/Shazil0204/Smart-trafik-styring/tree/main/frontend/SmartTraficControlSystem)
 - **Blazor (Server)**:
-  - Provides a dashboard for city planners.  
-  - Displays real-time traffic flow, alerts, and analytics.  
-  - Allows interaction with both live and stored data.  
+  - Provides a dashboard for city planners.    
+  - Allows interaction with stored data.  
 
 - #### Why Blazor Server?
   - Fast to produce an MVP  
@@ -153,7 +136,7 @@ The term **pipeline** refers to a sequence of processes through which data flows
 - Consume data from the IoT device
 - Analyze and map the consumed data
 - Store the analyzed and mapped data in the database
-- The dashboard then retrieves the data through the API for display and further analysis
+- The dashboard retrieves the data through the API for display and further analysis
 
 ---
 
@@ -168,8 +151,6 @@ This section lists the main libraries and packages used across different parts o
 
 ### Backend (ASP.NET Core API)
 
-  - BCrypt.Net-Next (v4.0.3) – Handles secure password hashing.
-  - Microsoft.AspNetCore.Authentication.JwtBearer (v8.0.0) – Implements JWT authentication.
   - Microsoft.AspNetCore.Mvc.NewtonsoftJson (v8.0.0) – Enables JSON serialization and formatting.
   - Microsoft.EntityFrameworkCore.Design (v8.0.0) – Provides tools for working with Entity Framework migrations and design-time services.
   - Microsoft.Extensions.Configuration.Json (v8.0.0) – Supports configuration management using JSON files.
@@ -199,18 +180,17 @@ Each package was selected to accelerate MVP development and ensure compatibility
 Our system complies with GDPR principles by design
   - The Arduino only sends non-personal data such as VEHICLE_GREEN and VEHICLE_RED states
   - No personally identifiable information (PII) is collected, stored, or processed at any stage
-  - Users and roles in the system exist only for demonstrating authentication and access control, not for tracking individual identities
 
 Therefore, GDPR concerns are minimal in this project’s current scope
 
 ---
 
 ## 10. Data Streaming
-*Data streaming refers to the continuous and real-time flow of data from producers (IoT devices) to consumers (backend services and the dashboard). Instead of processing data in large batches, the system handles it as soon as it arrives, enabling immediate updates and faster reactions*
+*Data streaming refers to the continuous and flow of data from producers (IoT devices) to consumers (backend services and the dashboard).*
 
 in our setup 
   - The Arduino continuously streams sensor data via MQTT, publishing messages whenever a traffic event (like VEHICLE_GREEN or VEHICLE_RED) occurs
   - The Backend subscribes to the MQTT topic, processes the message instantly, and updates the database or triggers related events.
-  - The Frontend Dashboard retrieves the latest updates from the API, ensuring that city planners see real-time traffic conditions without noticeable delay
+  - The Frontend Dashboard retrieves the updates from the API, ensuring that city planners see traffic conditions.
 
-This real-time data flow forms the foundation of our smart traffic system, allowing quick detection, analysis, and response to live traffic situations
+This data flow forms the foundation of our smart traffic system, allowing quick detection, analysis, and response to traffic situations
